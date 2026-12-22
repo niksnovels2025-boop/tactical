@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>تحلیل عکس فوتبال</title>
+<meta name="claude:search" content="ابزار علامت‌گذاری و تحلیل تاکتیکی روی عکس و اسکرین‌شات فوتبال. با یک ضربه دایره، بیضی یا حلقه دور بازیکن می‌گذارد و اسم او را می‌نویسد، فضای خالی را با یک ضربه می‌گذارد و با دو انگشت بزرگ و کوچک می‌کند، فلش، خط‌چین، مسیر حرکت و شکل رنگی، پاک‌کن و قبلی و بعدی دارد. ظاهر تیره و روشن.">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#15803d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADQ0lEQVR42u3czW3iUBSAUYIiTQWhBKogbKcsQlmzRVNFSqADNlEWSBHCjrGNn9/zu+fTbIJMJsKH6x+wX94+3ldSW2svgeAQHIJDcAgOwSE4BIfgEBwSHIJDcAgOwSE4BIfgEByCQ4JDcAgOwSE4BIfgEByCQ3BIcAgOwSE4NEevk//G8+HkZc3V5rg3OWSzIjgUZZ8j3SYwdbd7Swv6y9Pt5JkcgkNwCA7BITgEh+AQHIJDcEhwCA5N0GuZf9bn/z+3P253F6sKjnsWtw8iEhdHKwtE7HM8ljFiSdkhVdU4hg4Dw8PkUHgc48aA4WFyCA7BITgEx0SNO+PpPKnJoZwV8dnKdncZdGg64dj47ULT6+PLuta3Thzz1/Pi45/FYiopBUf/4fHk2Bh3TXrMQVLQ5Liu9Q4iWVhEJlLcDul2d2kiaH1wKhmb4/767+7BdMhMjgzHt4NW58MB8LNA8+nnwynC/Kj/ULa5aptz4qGS5vIR5sc6lIyhLLqfW72PdSgZz//OUD7WZPARC0c6GaF81L9DmuiwwtFKJYcntf6ncJT7/q5+eNSGI+M7uL7hUfPkmOGdXffw8GUfxcCRfbBXtmWpdnLMNvAr3rLYrAgOwSE4BIfgEByCo4xmOx/lyz7LKPv5qMpOiNmsKCSOGQa+LxjbskTcpqyiXbdibETHkeUdXOVnsxEvhzQ2QuNIfV1J6uti4FiqjyAyVqG+YDyJjzgyVtGuWzkfTqOJNJ/rupUKD16GEmldPsLlkCHuJrg57lvvztO9mrvvFBXhdYtyq8lWHx0IUsvYrv/d/vj59ReO/NuXZ3ZLn2dxZ6L5eFFKwt2kdhyRFNPit2XK8RH0DsYddwpMtG/RR0ZpPoLiaF39t1Cm3eXsL6MoH77sIzjyNXRsPPMsOASH4BAcgkNwqH/jzlg4zyGTw/AYOAYKOX0OR3E+yvngDY6yfPjIng9f9tFCJoTNiuAQHIJDcAgOwSE4BIfgkOAQHIJDcChHaT+yX+7NOiPcZtTkEByCQ3P28vbx7lWQySE4BIfgEByCQ3AIDsEhOCQ4BIfgEByCQ3AIDsEhOASHBIfgEByCQ3AIDsEhOASH4BAcEhyCQ3Aoed9yzSGdiVzYAQAAAABJRU5ErkJggg==">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f6f8;--fg:#14181d;--card:#fff;--bd:#d8dde3;--ac:#16a34a;--mut:#64707d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1217;--fg:#e8ecf0;--card:#171d25;--bd:#2a323c;--mut:#93a0ad}}
+:root[data-theme="dark"]{--bg:#0e1217;--fg:#e8ecf0;--card:#171d25;--bd:#2a323c;--mut:#93a0ad}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Tahoma,"Segoe UI",system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:10px;display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+button,input[type=text]{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:6px 10px}
+button{cursor:pointer}
+button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=text]{flex:1;min-width:130px}
+canvas{display:block;width:100%;height:auto;background:#222;touch-action:none;transform-origin:0 0}
+.stg.st{position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.stg{overflow:hidden;border-radius:10px;touch-action:none}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--bd)}
+.sw.on{border:3px solid var(--ac);outline:2px solid var(--fg)}
+select,input[type=number]{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:5px}
+small{color:var(--mut)}
+input[type=range]{width:110px}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:12px;z-index:9;color:#fff;text-align:center}
+#ov img{max-width:100%;max-height:72vh;border-radius:8px}
+html,body{height:100%}
+main{height:100%;max-width:none;padding:6px;gap:6px;display:grid;grid-template:"top" auto "tabs" auto "pan" auto "wr" minmax(0,1fr) "play" auto/minmax(0,1fr)}
+#top{grid-area:top}#tabs{grid-area:tabs;display:flex;gap:4px;overflow-x:auto}#tabs button{white-space:nowrap}
+#pan{grid-area:pan;min-width:0;grid-template-columns:minmax(0,1fr);max-height:28vh;overflow:auto;display:grid;gap:6px;align-content:start}
+#wr{grid-area:wr;min-height:0;background:#000;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+#play{grid-area:play;direction:ltr;flex-wrap:nowrap}#tm{flex:1;width:60px}#play button{padding:6px 9px}
+.card{padding:7px;min-width:0}input[type=file]{max-width:100%}#top .card{border:0;padding:0;background:none}
+@media(orientation:landscape){main{grid-template:"top top" auto "tabs wr" auto "pan wr" minmax(0,1fr) "pan play" auto/minmax(220px,30%) minmax(0,1fr)}#pan{max-height:none}#tabs{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<main>
+<div class="card row"><label>عکس <input type="file" id="f" accept="image/*"></label><label>ویدیو <input type="file" id="vf" accept="video/*"></label><small>عکس روی دستگاه خودت می‌ماند.</small></div>
+<div class="stg" id="stg" ><canvas id="c" width="1000" height="560"></canvas></div>
+<div class="row"><button id="zo">➖</button><button id="zi">➕</button><button id="zf">⊡ اندازه‌ی اصلی</button><small id="zl">100%</small><small>دو انگشت = زوم و جابه‌جایی</small></div>
+<div class="card row" id="aic"><input type="password" id="key" placeholder="کلید API کلود (sk-ant-...)" autocomplete="off" style="flex:1;min-width:150px;font:inherit;padding:6px"><button id="det">🤖 تشخیص بازیکنان</button><button id="ok">✔ تأیید همه</button><button id="no">✖ رد همه</button><button id="map" hidden>🗺 انتقال به زمین ۲بعدی</button><small>تشخیص تقریبی است؛ هر دایره را می‌توانی جابه‌جا یا حذف کنی.</small></div>
+<div class="card" id="lyr"></div>
+<div class="card row" id="anc"><button id="kf">◆ ثبت کی‌فریم</button><button id="kfx">حذف کی‌فریم‌ها</button><label>مرحله <select id="sg"></select></label><button id="mvb">✏️ کشیدن مسیر</button><button id="mvx">حذف مسیر</button><label>ثانیه‌ی هر مرحله <input type="number" id="du" value="2" min=".5" max="8" step=".5" style="width:65px"></label><button id="rec">🎬 خروجی ویدیو</button><small>بازیکن یا توپ را انتخاب کن، «کشیدن مسیر» را بزن و با انگشت بکش. برای پاس، مسیر توپ را بکش.</small></div>
+<div class="card row"><button id="pitch">🏟 زمین ۲بعدی</button><label><input type="checkbox" id="lk"> قفل تصویر</label><button id="r90">⟳ ۹۰°</button><label>چرخش <input type="range" id="ro" min="0" max="359" value="0"> <span id="rv">0°</span></label></div>
+<div class="card">
+  <b>ویرایش عکس</b>
+  <div class="row" style="margin:6px 0"><button id="rmb" data-k="rm">✂︎ حذف بازیکن</button><button id="eb">✨ بهبود کیفیت</button><button id="eu">⤢ رزولوشن ×۲</button><button id="bf">👁 قبل (نگه دار)</button><button id="ei">↶ برگشت ویرایش عکس</button><label>قدرت بهبود <input type="range" id="en" min="1" max="10" value="5"></label></div>
+  <div class="row" id="rr" hidden><label>اندازه‌ی قلم <input type="range" id="rb" min="1" max="8" step=".5" value="3"></label><button id="ra">✔︎ حذف کن</button><button id="rc">پاک‌کردن علامت</button><small>روی بازیکن رنگ بکش، بعد «حذف کن». سایه را می‌توانی جدا رنگ کنی و حذف کنی.</small></div>
+  <small id="stt"></small>
+</div>
+<small>شکل انتخاب‌شده: با کشیدن جابه‌جا می‌شود، با دایره‌ی آبی گوشه یا دو انگشت بزرگ و کوچک می‌شود.</small>
+
+<div class="card row" id="sb" hidden>
+  <input type="text" id="sn" placeholder="اسم این شکل">
+  <button id="sc">⧉ کپی</button><button id="sd">🗑 حذف</button><button id="sx">✕ بستن انتخاب</button>
+</div>
+
+<div class="card">
+  <div class="row" style="margin-bottom:8px"><input type="text" id="nm" placeholder="اسم بازیکن (برای شکل بعدی، یا متن آزاد)"></div>
+  <small>ضربه‌ای:</small>
+  <div class="row" id="tp" style="margin:4px 0 8px"></div>
+  <small>رسم با کشیدن و ابزارها:</small>
+  <div class="row" id="td" style="margin-top:4px"></div>
+  <div class="row" id="zr" style="margin-top:6px" hidden><button id="zd">✔︎ پایان ناحیه</button><small>روی نقطه‌ها بزن؛ برای بستن روی نقطه‌ی اول بزن.</small></div>
+</div>
+
+<div class="card">
+  <div class="row" id="cl" style="margin-bottom:8px"></div>
+  <div class="row">
+    <label>اندازه‌ی شکل جدید <input type="range" id="sz" min="2" max="12" step=".5" value="5"></label>
+    <label>ضخامت <input type="range" id="w" min="2" max="12" value="4"></label>
+    <label><input type="checkbox" id="fl"> پر</label>
+  </div>
+</div>
+
+<div class="card row"><label>نسبت <select id="ar"><option value="o">اصلی</option><option value="9:16">9:16</option><option value="4:5">4:5</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="c">سفارشی</option></select></label><span id="cs" hidden><input type="number" id="cw" value="1200" min="100" max="4096" style="width:80px"> × <input type="number" id="ch" value="800" min="100" max="4096" style="width:80px"></span>
+<label>کیفیت <select id="q"><option value="1080">1080p</option><option value="2160">4K</option></select></label><select id="fm"><option value="png">PNG</option><option value="jpeg">JPG</option></select><label><input type="checkbox" id="tr"> فقط علامت‌ها (PNG شفاف)</label><button id="ps" hidden>💾 ذخیره‌ی پروژه</button><label>باز کردن پروژه <input type="file" id="pl" accept=".json"></label></div>
+<div class="card row">
+  <button id="un">↶ قبلی</button><button id="re">↷ بعدی</button><button id="ca">پاک‌کردن همه</button><button id="ex">🖼 خروجی تصویر</button>
+</div>
+</main>
+<div id="ov" hidden><img id="oi" alt=""><div>تصویر را نگه دار و ذخیره کن</div><button id="dl" hidden>⬇ ذخیره‌ی فایل PNG</button><button id="oc">بستن</button></div>
+<script>
+const DL={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:"application/json"}));a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}};
+let vid=null,iv=0,ln=null;
+const $=i=>document.getElementById(i),view=$("c"),cv=document.createElement("canvas"),ctx=cv.getContext("2d");
+let img=null,objs=[],hist=[],redo=[],tool="sel",rot=0,dlh=null,col="#ef4444",cur=null,sel=null,g=null;
+const base=document.createElement("canvas"),mask=document.createElement("canvas"),cp=new Map();let ed=0,dw=4,df=false,bf=null,vz=1,vx=0,vy=0,vg=null;
+const ptrs=new Map(),cl=o=>JSON.parse(JSON.stringify(o));
+const COLS=["#ef4444","#facc15","#22c55e","#22d3ee","#3b82f6","#f472b6","#ffffff","#000000"];
+const TAP=[["tc","⭕ دایره"],["te","⬭ بیضی دور بدن"],["tg","◎ حلقه زیر پا"],["tl","🔦 حلقه و نور"],["tn","① شماره"],["sp","▦ فضای خالی"],["tx","🅣 متن"],["ball","⚽ توپ"],["ta","🔴 تیم A"],["tb","🔵 تیم B"],["link","🔗 اتصال"]];
+const DRG=[["arrow","➜ فلش"],["line","╱ خط"],["dline","┅ خط‌چین"],["path","⤳ مسیر حرکت"],["rect","▭ مستطیل"],["oval","⬯ بیضی"],["circ","○ دایره"],["pen","✎ قلم"],["zone","⬠ ناحیه چندضلعی"],["er","🧽 پاک‌کن"],["sel","✋ انتخاب"],["pan","🖐 حرکت تصویر"]];
+const TAPS=TAP.map(x=>x[0]);
+function mk(list,box){list.forEach(([k,n])=>{const b=document.createElement("button");b.textContent=n;b.dataset.k=k;b.onclick=()=>{tool=k;cur=null;if(k!="sel")sel=null;ui();render()};$(box).appendChild(b)})}
+mk(TAP,"tp");mk(DRG,"td");
+COLS.forEach(c=>{const b=document.createElement("button");b.className="sw";b.style.background=c;b.dataset.c=c;b.onclick=()=>{if(sel!=null){snap();objs[sel].c=c}else col=c;ui();render()};$("cl").appendChild(b)});
+function layers(){const L=$("lyr");L.textContent=objs.length?"":"هنوز لایه‌ای نیست";objs.map((o,i)=>[o,i]).reverse().forEach(([o,i])=>{const r=document.createElement("div");r.className="row";const add=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=f;r.appendChild(b);return b};
+  const n=(TAP.concat(DRG).find(x=>x[0]==o.t)||[0,o.t])[1];add((i+1)+". "+n+(o.l?" - "+o.l:""),()=>{sel=i;tool="sel";ui();render()}).style.flex=1;
+  add(o.off?"🚫":"👁",()=>{snap();o.off=!o.off;sel=null;ui();render()});
+  add("▲",()=>{if(i<objs.length-1){snap();[objs[i],objs[i+1]]=[objs[i+1],objs[i]];sel=null;ui();render()}});
+  add("▼",()=>{if(i){snap();[objs[i],objs[i-1]]=[objs[i-1],objs[i]];sel=null;ui();render()}});
+  add("🗑",()=>{snap();objs.splice(i,1);sel=null;ui();render()});L.appendChild(r)})}
+function ui(){
+  if($("lyr"))layers();
+  document.querySelectorAll("[data-k]").forEach(b=>b.classList.toggle("on",b.dataset.k==tool));
+  document.querySelectorAll("[data-c]").forEach(b=>b.classList.toggle("on",b.dataset.c==(sel!=null?objs[sel].c:col)));
+  ed=0;$("w").value=sel!=null?objs[sel].w:dw;$("fl").checked=sel!=null?!!objs[sel].f:df;
+  $("sb").hidden=sel==null;if(sel!=null)$("sn").value=objs[sel].l||"";
+  $("zr").hidden=tool!="zone";$("rr").hidden=tool!="rm";
+}
+ui();
+const once=()=>{if(!ed){snap();ed=1}};
+$("sn").oninput=e=>{if(sel!=null){once();objs[sel].l=e.target.value;render()}};
+$("w").oninput=e=>{if(sel!=null){once();objs[sel].w=+e.target.value;render()}else dw=+e.target.value};
+$("fl").onchange=e=>{if(sel!=null){snap();objs[sel].f=e.target.checked;render()}else df=e.target.checked};
+$("sn").onchange=$("w").onchange=()=>ed=0;
+$("sx").onclick=()=>{sel=null;ui();render()};
+$("sd").onclick=()=>{if(sel==null)return;snap();objs.splice(sel,1);sel=null;ui();render()};
+$("sc").onclick=()=>{if(sel==null)return;snap();const o=cl(objs[sel]);delete o.id;o.p.forEach(q=>{q[0]+=30;q[1]+=30});objs.push(o);sel=objs.length-1;ui();render()};
+
+function setImg(src,after){const im=new Image();im.onload=()=>{img=1;vid=null;iv++;const k=Math.min(1,2000/im.width);cv.width=base.width=mask.width=Math.round(im.width*k);cv.height=base.height=mask.height=Math.round(im.height*k);base.getContext("2d").drawImage(im,0,0,cv.width,cv.height);vz=1;vx=vy=0;rot=0;objs=[];hist=[];redo=[];cur=null;sel=null;tool="sel";if(after)after();$("ro").value=rot;$("rv").textContent=Math.round(rot)+"°";ui();render();applyV()};im.src=src}
+$("f").onchange=e=>{const f=e.target.files[0];if(f)setImg(URL.createObjectURL(f))};
+$("vf").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";v.onloadeddata=()=>{const k=Math.min(1,1600/v.videoWidth);halt();img=1;vid=v;iv++;T=0;cv.width=base.width=mask.width=Math.round(v.videoWidth*k);cv.height=base.height=mask.height=Math.round(v.videoHeight*k);base.getContext("2d").drawImage(v,0,0,cv.width,cv.height);objs=[];hist=[];redo=[];sel=null;rot=0;vz=1;ui();render();applyV()};v.onseeked=()=>render();v.onerror=()=>st("این ویدیو باز نشد");v.src=URL.createObjectURL(f)};
+
+function bnd(o){
+  const a=o.p[0],s=o.s,t=o.t;let r;
+  if(t=="tc")r=[s,s];else if(t=="te")r=[s*.6,s*1.4];else if(t=="tg"||t=="tl")r=[s*1.2,s*.45];else if(t=="tn")r=[s*.6,s*.6];else if(t=="ball")r=[s*.35,s*.35];else if(t=="sp")r=[s*(o.ax||2.2),s*(o.ay||1.4)];
+  else if(t=="tx"){ctx.font="bold "+s*.9+"px sans-serif";r=[ctx.measureText(o.l||"متن").width/2+4,s*.5]}
+  if(r)return[a[0]-r[0],a[1]-r[1],a[0]+r[0],a[1]+r[1]];
+  if(t=="circ"){const b=o.p[1],R=Math.hypot(b[0]-a[0],b[1]-a[1]);return[a[0]-R,a[1]-R,a[0]+R,a[1]+R]}
+  const X=o.p.map(q=>q[0]),Y=o.p.map(q=>q[1]);
+  return[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)];
+}
+const ctr=o=>{const b=bnd(o);return[(b[0]+b[2])/2,(b[1]+b[3])/2]};
+function lb(t,x,y,fs,c){ctx.save();ctx.font="bold "+fs+"px sans-serif";ctx.textAlign="center";ctx.lineJoin="round";ctx.lineWidth=fs*.25;ctx.strokeStyle="#000";ctx.setLineDash([]);ctx.strokeText(t,x,y);ctx.fillStyle=c=="#000000"?"#fff":c;ctx.fillText(t,x,y);ctx.restore()}
+
+function render(){paintScene();show()}
+function paintScene(clean,noimg){
+  const K=cv.width/1000;ctx.setLineDash([]);ctx.clearRect(0,0,cv.width,cv.height);if(!noimg){ctx.fillStyle="#222";ctx.fillRect(0,0,cv.width,cv.height)}
+  if(noimg){}else if(img)ctx.drawImage(vid||bf||base,0,0,cv.width,cv.height);
+  else{ctx.fillStyle="#888";ctx.font=36*K+"px sans-serif";ctx.textAlign="center";ctx.fillText("یک عکس انتخاب کن",cv.width/2,cv.height/2)}
+  if(!clean&&!T)objs.forEach(o=>(o.mv||[]).forEach(m=>m&&dr({t:"path",p:m,c:o.c,w:2,s:0},K)));objs.forEach(o=>{if(!o.id)o.id=Math.random().toString(36).slice(2,9)});objs.forEach(o=>{if(o.t=="link")o.p=o.ids.map(i=>objs.find(x=>x.id==i)).filter(x=>x&&!x.off).map(x=>at(x,T).p[0].slice())});objs.forEach(o=>{if(!o.off&&!(o.t=="link"&&o.p.length<2))dr(at(o,T),K)});if(tool=="rm"&&!clean){ctx.save();ctx.globalAlpha=.55;ctx.drawImage(mask,0,0);ctx.restore()}
+  if(cur){dr(cur,K);if(cur.t=="zone"){ctx.fillStyle=cur.c;cur.p.forEach(q=>{ctx.beginPath();ctx.arc(q[0],q[1],5*K,0,7);ctx.fill()})}}
+  if(!raf&&sel!=null&&objs[sel]){const b=bnd(objs[sel]);ctx.save();ctx.strokeStyle=ctx.fillStyle="#38bdf8";ctx.lineWidth=2*K;ctx.setLineDash([8*K,5*K]);ctx.strokeRect(b[0],b[1],b[2]-b[0],b[3]-b[1]);ctx.setLineDash([]);ctx.beginPath();ctx.arc(b[2],b[3],13*K/vz,0,7);ctx.fill();ctx.strokeStyle="#fff";ctx.stroke();ctx.restore()}
+}
+function dr(o,K){
+  const P=o.p,a=P[0],b=P[1]||a,t=o.t,s=o.s;
+  ctx.save();ctx.strokeStyle=o.c;ctx.fillStyle=o.c+"55";ctx.lineWidth=o.w*K;ctx.lineCap=ctx.lineJoin="round";
+  if(t=="tl"){const q=ctx.createLinearGradient(0,a[1],0,a[1]-s*4);q.addColorStop(0,o.c+"99");q.addColorStop(1,o.c+"00");ctx.fillStyle=q;ctx.beginPath();ctx.moveTo(a[0]-s*1.1,a[1]);ctx.lineTo(a[0]-s*.5,a[1]-s*4);ctx.lineTo(a[0]+s*.5,a[1]-s*4);ctx.lineTo(a[0]+s*1.1,a[1]);ctx.fill();ctx.fillStyle=o.c+"55"}
+  ctx.beginPath();
+  const E=(rx,ry)=>ctx.ellipse(a[0],a[1],rx,ry,0,0,7);
+  if(t=="line"||t=="arrow"){ctx.moveTo(...a);ctx.lineTo(...b);if(t=="arrow"){const q=Math.atan2(b[1]-a[1],b[0]-a[0]),h=(12+o.w*2)*K;for(const d of[-.5,.5]){ctx.moveTo(...b);ctx.lineTo(b[0]-h*Math.cos(q+d),b[1]-h*Math.sin(q+d))}}}
+  else if(t=="rect")ctx.rect(a[0],a[1],b[0]-a[0],b[1]-a[1]);
+  else if(t=="oval")ctx.ellipse((a[0]+b[0])/2,(a[1]+b[1])/2,Math.abs(b[0]-a[0])/2,Math.abs(b[1]-a[1])/2,0,0,7);
+  else if(t=="circ")ctx.arc(a[0],a[1],Math.hypot(b[0]-a[0],b[1]-a[1]),0,7);
+  else if(t=="pen"||t=="link")P.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));
+  else if(t=="dline"){ctx.setLineDash([12*K,9*K]);ctx.moveTo(...a);ctx.lineTo(...b)}
+  else if(t=="path"){ctx.setLineDash([12*K,9*K]);P.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));ctx.stroke();ctx.setLineDash([]);ctx.beginPath();const z=P[P.length-1],y=P[Math.max(0,P.length-8)],q=Math.atan2(z[1]-y[1],z[0]-y[0]),h=(12+o.w*2)*K;for(const d of[-.5,.5]){ctx.moveTo(...z);ctx.lineTo(z[0]-h*Math.cos(q+d),z[1]-h*Math.sin(q+d))}}
+  else if(t=="zone"){P.forEach((q,i)=>i?ctx.lineTo(...q):ctx.moveTo(...q));if(!o.open)ctx.closePath();ctx.setLineDash([10*K,6*K])}
+  else if(t=="sp"){const x=s*(o.ax||2.2),y=s*(o.ay||1.4);ctx.rect(a[0]-x,a[1]-y,2*x,2*y);ctx.setLineDash([12*K,7*K])}
+  else if(t=="tc")ctx.arc(a[0],a[1],s,0,7);
+  else if(t=="te")E(s*.6,s*1.4);
+  else if(t=="tg"||t=="tl")E(s*1.2,s*.45);
+  else if(t=="tn")ctx.arc(a[0],a[1],s*.6,0,7);
+  else if(t=="ball")ctx.arc(a[0],a[1],s*.35,0,7);
+  if(t=="tn"){ctx.fillStyle=o.c;ctx.fill();ctx.stroke();ctx.fillStyle=(o.c=="#ffffff"||o.c=="#facc15")?"#000":"#fff";ctx.font="bold "+s*.7+"px sans-serif";ctx.textAlign="center";ctx.fillText(o.n,a[0],a[1]+s*.25)}
+  else if(t!="tx"){if(!["line","arrow","pen","dline","path","link"].includes(t)&&(o.f||t=="zone"||t=="tl"||t=="sp"))ctx.fill();ctx.stroke()}
+  if(t=="ball"){ctx.fillStyle="#000";ctx.font=s*.65+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("⚽",a[0],a[1])}
+  ctx.restore();
+  if(t=="tx")lb(o.l||"متن",a[0],a[1]+s*.3,s*.9,o.c);
+  else if(o.l&&!(o.open)){const bb=bnd(o),fs=Math.max(16*K,(s||0)*.5);lb(o.l,(bb[0]+bb[2])/2,bb[3]+fs*1.05,fs,o.c)}
+}
+
+function frame(){const a=rot*Math.PI/180,c=Math.abs(Math.cos(a)),n=Math.abs(Math.sin(a)),bw=cv.width*c+cv.height*n,bh=cv.width*n+cv.height*c,v=$("ar").value;let W=bw,H=bh;if(v!="o"){const[x,y]=v=="c"?[+$("cw").value||1,+$("ch").value||1]:v.split(":").map(Number),q=x/y;if(q>bw/bh)W=bh*q;else H=bw/q}return{a,W,H,bw,bh}}
+function compose(t,W,H,bg){const f=frame(),k=Math.min(W/f.bw,H/f.bh),x=t.getContext("2d");if(t.width!=W||t.height!=H){t.width=W;t.height=H}x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,W,H);if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}x.translate(W/2,H/2);x.rotate(f.a);x.scale(k,k);x.drawImage(cv,-cv.width/2,-cv.height/2)}
+function show(){const f=frame(),z=Math.min(1,1600/Math.max(f.W,f.H));compose(view,Math.round(f.W*z),Math.round(f.H*z),"#000");const w=$("wr");if(w)$("stg").style.width=Math.floor(Math.min(w.clientWidth,w.clientHeight*f.W/f.H))+"px"}
+const pt=e=>{const r=view.getBoundingClientRect(),f=frame(),X=(e.clientX-r.left)*view.width/r.width-view.width/2,Y=(e.clientY-r.top)*view.height/r.height-view.height/2,k=Math.min(view.width/f.bw,view.height/f.bh),c=Math.cos(f.a),n=Math.sin(f.a);return[(X*c+Y*n)/k+cv.width/2,(Y*c-X*n)/k+cv.height/2]};
+const sty=()=>({c:col,w:+$("w").value,f:$("fl").checked});
+function snap(){hist.push({o:JSON.stringify(objs)});if(hist.length>80)hist.shift();redo=[]}
+function ds(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
+function hit(o,p,K){
+  if(o.off)return false;if(o.t=="link")return o.p.slice(1).some((q,i)=>ds(p,o.p[i],q)<20*K);
+  const a=o.p[0],b=o.p[1]||a,s=o.s,t=o.t,x=p[0],y=p[1],T=16*K+o.w*K;
+  const el=(rx,ry)=>((x-a[0])/rx)**2+((y-a[1])/ry)**2<=1.7;
+  if(t=="tc")return el(s,s);if(t=="te")return el(s*.6,s*1.4);if(t=="tg"||t=="tl")return el(s*1.2,s*.45);if(t=="tn")return el(s*.6,s*.6);if(t=="ball")return el(s*.5,s*.5);if(t=="sp")return Math.abs(x-a[0])<=s*(o.ax||2.2)+T/2&&Math.abs(y-a[1])<=s*(o.ay||1.4)+T/2;
+  if(t=="tx"){const q=bnd(o);return x>=q[0]-T&&x<=q[2]+T&&y>=q[1]-T&&y<=q[3]+T}
+  if(t=="line"||t=="arrow"||t=="dline")return ds(p,a,b)<T;
+  if(t=="pen"||t=="path")return o.p.some(q=>Math.hypot(q[0]-x,q[1]-y)<T);
+  if(t=="rect")return x>=Math.min(a[0],b[0])-T&&x<=Math.max(a[0],b[0])+T&&y>=Math.min(a[1],b[1])-T&&y<=Math.max(a[1],b[1])+T;
+  if(t=="oval"){const rx=Math.abs(b[0]-a[0])/2+T,ry=Math.abs(b[1]-a[1])/2+T;return((x-(a[0]+b[0])/2)/rx)**2+((y-(a[1]+b[1])/2)/ry)**2<=1}
+  if(t=="circ")return Math.hypot(x-a[0],y-a[1])<=Math.hypot(b[0]-a[0],b[1]-a[1])+T;
+  if(t=="zone"){let c=false;const P=o.p;for(let i=0,j=P.length-1;i<P.length;j=i++)if((P[i][1]>y)!=(P[j][1]>y)&&x<(P[j][0]-P[i][0])*(y-P[i][1])/(P[j][1]-P[i][1])+P[i][0])c=!c;return c}
+  return false;
+}
+function ap(k,dx,dy){const o=cl(g.o),c=g.c;
+  if(k!=1){if(o.s!=null)o.s*=k;else o.p=o.p.map(q=>[c[0]+(q[0]-c[0])*k,c[1]+(q[1]-c[1])*k])}
+  o.p.concat(...(o.mv||[]).filter(Boolean)).forEach(q=>{q[0]+=dx;q[1]+=dy});objs[sel]=o}
+function endZone(){if(cur&&cur.p.length>2){snap();delete cur.open;objs.push(cur);sel=objs.length-1;tool="sel"}cur=null;ui();render()}
+$("zd").onclick=endZone;
+
+view.onpointerdown=e=>{
+  const p=pt(e),K=cv.width/1000/vz;view.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,p);cp.set(e.pointerId,[e.clientX,e.clientY]);
+  if(raf){halt();return}
+  if(T&&!vid&&objs.some(o=>o.mv)){T=0;$("tm").value=0;render();return}
+  if(tool=="mv"&&ptrs.size==1&&objs[mi]){const o=objs[mi],z=at(o,+$("sg").value*dur()).p[0];cur={...sty(),c:o.c,t:"path",p:[z,p]};render();return}
+  if(ptrs.size>2)return;
+  if(ptrs.size==2){const P=[...ptrs.values()];
+    if(sel!=null&&!cur&&!(g&&g.mk)&&P.some(q=>hit(objs[sel],q,K))){g={m:"pinch",o:cl(objs[sel]),c:ctr(objs[sel]),d0:Math.hypot(P[0][0]-P[1][0],P[0][1]-P[1][1])||1,sn:false};return}
+    if(g&&g.mk){apply(hist.pop());$("nm").value=g.nm;sel=null}
+    if(g&&g.m=="er")apply(hist.pop());
+    if(g&&g.m=="rm")mask.getContext("2d").putImageData(g.bk,0,0);
+    if(cur){if(cur.t=="zone")cur.p.pop();else cur=null}
+    g=null;ui();if($("lk").checked){render();return}const[a,b]=[...cp.values()],r=$("stg").getBoundingClientRect();vg={a:Math.atan2(b[1]-a[1],b[0]-a[0]),r0:rot,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:vz,cx:((a[0]+b[0])/2-r.left-vx)/vz,cy:((a[1]+b[1])/2-r.top-vy)/vz};render();return}
+  if(sel!=null&&!cur){const o=objs[sel],b=bnd(o),c=ctr(o);
+    if(Math.hypot(p[0]-b[2],p[1]-b[3])<30*K){g={m:"scale",o:cl(o),c,d0:Math.hypot(b[2]-c[0],b[3]-c[1])||1,sn:false};return}
+    if(hit(o,p,K)){g={m:"move",p0:p,o:cl(o),c,sn:false};return}}
+  if(tool=="pan"){if($("lk").checked)return;g={m:"vpan",x:e.clientX,y:e.clientY,vx,vy};return}if(tool=="rm"){g={m:"rm",l:p,bk:mask.getContext("2d").getImageData(0,0,mask.width,mask.height)};paint(p,p);render();return}if(tool=="sel"){let i=-1;objs.forEach((o,j)=>{if(hit(o,p,K))i=j});sel=i>=0?i:null;if(i>=0){const o=objs[i];g={m:"move",p0:p,o:cl(o),c:ctr(o),sn:false}}ui();render();return}
+  if(tool=="er"){let i=-1;objs.forEach((o,j)=>{if(hit(o,p,K))i=j});if(i>=0){snap();objs.splice(i,1);g={m:"er"};sel=null;ui();render()}return}
+  if(tool=="link"){const t=[...objs].reverse().find(o=>o.t!="link"&&hit(o,p,K));if(!t){st("روی یک بازیکن بزن");return}if(!ln||ln==t.id){ln=t.id;st("حالا بازیکن دوم را بزن");return}snap();objs.push({...sty(),t:"link",ids:[ln,t.id],p:[p,p]});ln=t.id;render();return}
+  if(TAPS.includes(tool)){
+    snap();const nm=$("nm").value.trim();$("nm").value="";const raw=nm;
+    const o={...sty(),t:tool,p:[p],s:+$("sz").value*cv.width/100,n:objs.filter(x=>x.t=="tn").length+1};
+    if(tool=="ta"||tool=="tb"){o.team=tool;o.t="tn";o.c=tool=="ta"?"#ef4444":"#3b82f6";o.n=objs.filter(x=>x.team==tool).length+1}if(nm)o.l=nm;if(tool=="tx"&&!nm)o.l="متن";
+    objs.push(o);sel=objs.length-1;g={m:"move",p0:p,o:cl(o),c:p,sn:true,mk:1,nm:raw};if(tool=="ball"){o.c="#ffffff";o.f=true;g.o=cl(o)}ui();render();return}
+  sel=null;ui();
+  if(tool=="zone"){if(!cur)cur={...sty(),t:"zone",p:[],open:1};
+    if(cur.p.length>2&&Math.hypot(p[0]-cur.p[0][0],p[1]-cur.p[0][1])<24*K){endZone();return}
+    cur.p.push(p);render();return}
+  cur={...sty(),t:tool,p:[p,p]};
+};
+view.onpointermove=e=>{
+  const p=pt(e);if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
+  if(cp.has(e.pointerId))cp.set(e.pointerId,[e.clientX,e.clientY]);
+  if(vg&&cp.size>=2){const[a,b]=[...cp.values()],r=$("stg").getBoundingClientRect();vz=Math.max(1,Math.min(8,vg.z*Math.hypot(a[0]-b[0],a[1]-b[1])/vg.d));vx=(a[0]+b[0])/2-r.left-vg.cx*vz;vy=(a[1]+b[1])/2-r.top-vg.cy*vz;let t=(Math.atan2(b[1]-a[1],b[0]-a[0])-vg.a)*180/Math.PI;t=((t+540)%360)-180;if(vg.on||Math.abs(t)>12){vg.on=1;setRot(vg.r0+t)}applyV();return}
+  if(g&&g.m=="vpan"){vx=g.vx+e.clientX-g.x;vy=g.vy+e.clientY-g.y;applyV();return}
+  if(g&&g.m=="rm"){paint(g.l,p);g.l=p;render();return}
+  if(g&&sel!=null){
+    if(!g.sn){snap();g.sn=true}
+    if(g.m=="pinch"){const[a,b]=[...ptrs.values()];if(b)ap(Math.hypot(a[0]-b[0],a[1]-b[1])/g.d0,0,0)}
+    else if(g.m=="scale"&&g.o.t=="sp"){const o=cl(g.o);o.ax=Math.max(.4,Math.abs(p[0]-g.c[0])/o.s);o.ay=Math.max(.4,Math.abs(p[1]-g.c[1])/o.s);objs[sel]=o}
+    else if(g.m=="scale")ap(Math.hypot(p[0]-g.c[0],p[1]-g.c[1])/g.d0,0,0);
+    else ap(1,p[0]-g.p0[0],p[1]-g.p0[1]);
+    render();return}
+  if(cur&&cur.t!="zone"){if(tool=="pen"||tool=="path"||tool=="mv")cur.p.push(p);else cur.p[1]=p;render()}
+};
+view.onpointerup=view.onpointercancel=e=>{
+  ptrs.delete(e.pointerId);cp.delete(e.pointerId);if(cp.size<2)vg=null;
+  if(tool=="mv"&&cur){snap();const o=objs[mi];(o.mv||(o.mv=[]))[+$("sg").value]=cur.p;cur=null;tool="sel";sel=mi;ui();render();st("مسیر ثبت شد؛ ▶ را بزن");return}
+  if(g&&g.mk&&!ptrs.size){tool="sel";ui()}
+  if(g&&(g.m=="pinch"||!ptrs.size))g=null;
+  if(cur&&cur.t!="zone"){const a=cur.p[0],b=cur.p[cur.p.length-1];if(Math.hypot(b[0]-a[0],b[1]-a[1])>6){snap();const nm=$("nm").value.trim();if(nm){cur.l=nm;$("nm").value=""}objs.push(cur);sel=objs.length-1;tool="sel"}cur=null;ui();render()}
+};
+
+const sc2=(a,f)=>a.forEach(o=>{o.p.concat(...(o.mv||[]).filter(Boolean)).forEach(q=>{q[0]*=f;q[1]*=f});if(o.s!=null)o.s*=f});
+const grab=()=>base.getContext("2d").getImageData(0,0,base.width,base.height);
+function apply(e){
+  if(e.o!=null){const inv={o:JSON.stringify(objs)};objs=JSON.parse(e.o);return inv}
+  iv++;const inv={d:grab()},f=e.d.width/cv.width;if(f!=1){sc2(objs,f);setSize(e.d.width,e.d.height)}
+  base.getContext("2d").putImageData(e.d,0,0);return inv}
+function step(from,to){
+  if(cur&&cur.t=="zone"&&from==hist){cur.p.pop();if(!cur.p.length)cur=null;render();return}
+  if(!from.length)return;to.push(apply(from.pop()));sel=null;ui();applyV();render()}
+$("un").onclick=()=>step(hist,redo);
+$("re").onclick=()=>step(redo,hist);
+$("ca").onclick=()=>{if(!objs.length)return;snap();objs=[];cur=null;sel=null;ui();render()};
+let ext="png";
+$("ex").onclick=()=>{const s0=sel,tr=$("tr").checked;ext=tr||$("fm").value=="png"?"png":"jpg";cur=null;sel=null;paintScene(true,tr);const f=frame();let m=+$("q").value/Math.min(f.W,f.H);m=Math.min(m,4096/Math.max(f.W,f.H));const t=document.createElement("canvas");compose(t,Math.round(f.W*m),Math.round(f.H*m),tr?null:"#000");$("oi").src=t.toDataURL(ext=="png"?"image/png":"image/jpeg",.95);sel=s0;render();$("ov").hidden=false};
+function setRot(v){rot=((v%360)+360)%360;$("ro").value=rot;$("rv").textContent=Math.round(rot)+"°";render();applyV()}
+$("ro").oninput=e=>setRot(+e.target.value);$("r90").onclick=()=>setRot(rot+90);
+["ar","cw","ch"].forEach(i=>$(i).onchange=()=>{$("cs").hidden=$("ar").value!="c";vz=1;render();applyV()});
+$("pitch").onclick=()=>{if((objs.length||img)&&$("pitch").dataset.ok!="1"){$("pitch").dataset.ok="1";$("pitch").textContent="بوم فعلی پاک می‌شود؛ دوباره بزن";setTimeout(()=>{$("pitch").dataset.ok="";$("pitch").textContent="🏟 زمین ۲بعدی"},3000);return}
+  const t=document.createElement("canvas");t.width=1600;t.height=1040;const x=t.getContext("2d");for(let i=0;i<10;i++){x.fillStyle=i%2?"#2f8a43":"#35954a";x.fillRect(i*160,0,160,1040)}x.strokeStyle="#fff";x.lineWidth=5;x.strokeRect(50,50,1500,940);x.beginPath();x.moveTo(800,50);x.lineTo(800,990);x.stroke();x.beginPath();x.arc(800,520,131,0,7);x.stroke();for(const[q,d]of[[50,1],[1550,-1]]){x.strokeRect(q,230,236*d,580);x.strokeRect(q,388,79*d,264);x.beginPath();x.arc(q+157*d,520,5,0,7);x.stroke()}setImg(t.toDataURL())};
+$("pl").onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!Array.isArray(d.objs)||!String(d.img).startsWith("data:image/"))throw 0;setImg(d.img,()=>{objs=d.objs;rot=+d.rot||0;$("ar").value=d.ar||"o";$("cw").value=d.cw||1200;$("ch").value=d.ch||800;$("cs").hidden=$("ar").value!="c"});st("پروژه باز شد")}catch(x){st("فایل پروژه معتبر نیست")}e.target.value=""};
+Promise.resolve(DL).then(d=>{if(!d)return;$("dl").hidden=false;$("ps").hidden=false;$("ps").onclick=async()=>{try{await d.save({filename:"tactic-project.json",data:JSON.stringify({v:1,img:base.toDataURL("image/jpeg",.92),objs,rot,ar:$("ar").value,cw:$("cw").value,ch:$("ch").value})})}catch(e){st("ذخیره انجام نشد")}};$("dl").onclick=async()=>{try{const b=await(await fetch($("oi").src)).blob();await d.save({filename:"tactic."+ext,data:b})}catch(e){}}});
+$("oc").onclick=()=>$("ov").hidden=true;
+const st=t=>$("stt").textContent=t;
+function applyV(){const s=$("stg"),w=s.clientWidth,h=s.clientHeight;vx=Math.min(0,Math.max(w*(1-vz),vx));vy=Math.min(0,Math.max(h*(1-vz),vy));view.style.transform="translate("+vx+"px,"+vy+"px) scale("+vz+")";$("zl").textContent=Math.round(vz*100)+"%"}
+function zoomAt(f,mx,my){const nz=Math.max(1,Math.min(8,vz*f)),a=(mx-vx)/vz,b=(my-vy)/vz;vz=nz;vx=mx-a*nz;vy=my-b*nz;applyV()}
+$("zo").onclick=()=>zoomAt(1/1.4,$("stg").clientWidth/2,$("stg").clientHeight/2);
+$("zi").onclick=()=>zoomAt(1.4,$("stg").clientWidth/2,$("stg").clientHeight/2);
+$("zf").onclick=()=>{vz=1;vx=vy=0;applyV()};
+$("stg").addEventListener("wheel",e=>{e.preventDefault();const r=$("stg").getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+function paint(a,b){const m=mask.getContext("2d");m.strokeStyle="#f00";m.lineWidth=+$("rb").value*cv.width/100;m.lineCap="round";m.beginPath();m.moveTo(a[0],a[1]);m.lineTo(b[0],b[1]);m.stroke()}
+$("rmb").onclick=()=>{tool="rm";cur=null;sel=null;ui();render()};
+$("rc").onclick=()=>{mask.getContext("2d").clearRect(0,0,mask.width,mask.height);render()};
+$("ra").onclick=()=>{if(vid){st("ویرایش عکس روی ویدیو کار نمی‌کند");return}st("در حال حذف...");setTimeout(rmApply,40)};
+function snapImg(){iv++;hist.push({d:grab()});redo=[];const n=hist.filter(e=>e.d);if(n.length>6)hist.splice(0,hist.indexOf(n[0])+1)}
+function setSize(w,h){cv.width=base.width=mask.width=w;cv.height=base.height=mask.height=h}
+function undoImg(){let i=hist.length-1;while(i>=0&&!hist[i].d)i--;if(i<0){st("چیزی برای برگشت نیست");return}
+  const[e]=hist.splice(i,1),f=e.d.width/cv.width;
+  if(f!=1)for(let j=i;j<hist.length;j++){const a=JSON.parse(hist[j].o);sc2(a,f);hist[j].o=JSON.stringify(a)}
+  apply(e);redo=[];applyV();render();st("برگشت")}
+$("ei").onclick=undoImg;
+$("bf").onpointerdown=()=>{const e=hist.filter(x=>x.d).pop();if(!e){st("هنوز ویرایشی انجام نشده");return}bf=document.createElement("canvas");bf.width=e.d.width;bf.height=e.d.height;bf.getContext("2d").putImageData(e.d,0,0);render()};
+$("bf").onpointerup=$("bf").onpointerleave=$("bf").onpointercancel=()=>{if(bf){bf=null;render()}};
+function bl(s,W,H){const t=new Float32Array(s.length),r=new Float32Array(s.length);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,l=x?i-4:i,n=x<W-1?i+4:i;for(let c=0;c<3;c++)t[i+c]=(s[l+c]+2*s[i+c]+s[n+c])/4}for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4,u=y?i-W*4:i,n=y<H-1?i+W*4:i;for(let c=0;c<3;c++)r[i+c]=(t[u+c]+2*t[i+c]+t[n+c])/4}return r}
+function enh(k,ns){if(!img)return;if(!ns)snapImg();const W=base.width,H=base.height,b=base.getContext("2d"),id=b.getImageData(0,0,W,H),d=id.data,bb=bl(bl(d,W,H),W,H),A=k*.12,C=1+k*.01,S=1+k*.02;for(let i=0;i<d.length;i+=4){const v=[0,1,2].map(c=>(d[i+c]+A*(d[i+c]-bb[i+c])-128)*C+128),l=.299*v[0]+.587*v[1]+.114*v[2];for(let c=0;c<3;c++)d[i+c]=l+(v[c]-l)*S}b.putImageData(id,0,0)}
+$("eb").onclick=()=>{if(vid){st("ویرایش عکس روی ویدیو کار نمی‌کند");return}st("در حال بهبود...");setTimeout(()=>{enh(+$("en").value);render();st("انجام شد")},40)};
+function upscale(){if(!img)return;const f=Math.min(2,4000/cv.width);if(f<1.05){st("به حداکثر رزولوشن رسیده");return}snapImg();const t=document.createElement("canvas");t.width=base.width;t.height=base.height;t.getContext("2d").drawImage(base,0,0);const w=Math.round(cv.width*f),h=Math.round(cv.height*f);sc2(objs,w/cv.width);setSize(w,h);const b=base.getContext("2d");b.imageSmoothingQuality="high";b.drawImage(t,0,0,w,h);enh(4,true);applyV();render();st("رزولوشن بالا رفت")}
+$("eu").onclick=()=>{if(vid){st("ویرایش عکس روی ویدیو کار نمی‌کند");return}st("در حال بزرگ‌کردن...");setTimeout(upscale,40)};
+function rmApply(){
+  if(!img)return;const W=base.width,H=base.height,b=base.getContext("2d"),m=mask.getContext("2d").getImageData(0,0,W,H).data;
+  let unk=new Uint8Array(W*H),x0=W,y0=H,x1=0,y1=0,n=0;
+  for(let i=0;i<W*H;i++)if(m[i*4+3]>30){unk[i]=1;n++}
+  if(!n){st("اول روی بازیکن رنگ بکش");return}
+  for(let it=0;it<3;it++){const u=unk.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!unk[i]&&((x&&unk[i-1])||(x<W-1&&unk[i+1])||(y&&unk[i-W])||(y<H-1&&unk[i+W])))u[i]=1}unk=u}
+  for(let i=0;i<W*H;i++)if(unk[i]){const x=i%W,y=i/W|0;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+  snapImg();const id=b.getImageData(0,0,W,H),d=id.data,kn=new Uint8Array(W*H);for(let i=0;i<W*H;i++)kn[i]=unk[i]?0:1;
+  const R=3,mg=Math.max(40,Math.max(x1-x0,y1-y0)/2|0),cands=[],X0=Math.max(R,x0-mg),X1=Math.min(W-1-R,x1+mg),Y0=Math.max(R,y0-mg),Y1=Math.min(H-1-R,y1+mg);
+  for(let t=0;t<4000&&cands.length<150;t++){const x=X0+Math.random()*(X1-X0)|0,y=Y0+Math.random()*(Y1-Y0)|0;let ok=1;for(const[dx,dy]of[[0,0],[-R,-R],[R,-R],[-R,R],[R,R]])if(!kn[(y+dy)*W+x+dx])ok=0;if(ok)cands.push([x,y])}
+  if(cands.length<5){hist.pop();st("جای کافی برای نمونه‌گیری نیست");return}
+  for(;;){const L=[];for(let y=Math.max(0,y0-1);y<=Math.min(H-1,y1+1);y++)for(let x=Math.max(0,x0-1);x<=Math.min(W-1,x1+1);x++){const i=y*W+x;if(!kn[i]&&((x&&kn[i-1])||(x<W-1&&kn[i+1])||(y&&kn[i-W])||(y<H-1&&kn[i+W])))L.push(i)}
+    if(!L.length)break;
+    const res=L.map(i=>{const x=i%W,y=i/W|0;let best=1e18,bc=cands[0];
+      for(let t=0;t<40;t++){const c=cands[Math.random()*cands.length|0];let s=0;for(let dy=-R;dy<=R&&s<best;dy++)for(let dx=-R;dx<=R;dx++){const xx=x+dx,yy=y+dy;if(xx<0||yy<0||xx>=W||yy>=H)continue;const j=yy*W+xx;if(!kn[j])continue;const q=((c[1]+dy)*W+c[0]+dx)*4,p=j*4,e0=d[p]-d[q],e1=d[p+1]-d[q+1],e2=d[p+2]-d[q+2];s+=e0*e0+e1*e1+e2*e2}if(s<best){best=s;bc=c}}
+      return(bc[1]*W+bc[0])*4});
+    L.forEach((i,k)=>{const q=res[k];d[i*4]=d[q];d[i*4+1]=d[q+1];d[i*4+2]=d[q+2];d[i*4+3]=255;kn[i]=1})}
+  b.putImageData(id,0,0);mask.getContext("2d").clearRect(0,0,W,H);render();st("حذف شد")}
+let T=0,mi=null,raf=0,smp=null,found=null,dlx=null;
+const dur=()=>+$("du").value||2;
+function along(m,f){const L=m.slice(1).map((q,i)=>Math.hypot(q[0]-m[i][0],q[1]-m[i][1]));let d=f*L.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){if(d<=L[i]&&L[i]){const k=d/L[i];return[m[i][0]+(m[i+1][0]-m[i][0])*k,m[i][1]+(m[i+1][1]-m[i][1])*k]}d-=L[i]}return m[m.length-1]}
+function at(o,t){if(!t||!o.mv)return o;let z=o.p[0];o.mv.forEach((m,i)=>{if(!m)return;const f=Math.max(0,Math.min(1,t/dur()-i));if(f)z=along(m,f*f*(3-2*f))});const dx=z[0]-o.p[0][0],dy=z[1]-o.p[0][1];return{...o,p:o.p.map(q=>[q[0]+dx,q[1]+dy])}}
+const total=()=>{if(vid)return vid.duration;const m=Math.max(1,...objs.map(o=>(o.mv||[]).length))*dur(),k=objs.flatMap(o=>(o.kf||[]).map(q=>q.t));return k.length?Math.max(8,m,...k):m};
+function sync(t){objs.forEach(o=>{const k=o.kf;if(!k||!k.length)return;let j=k.findIndex(q=>q.t>=t),z;if(j<0)z=k[k.length-1].p;else if(!j)z=k[0].p;else{const a=k[j-1],b=k[j],f=(t-a.t)/(b.t-a.t);z=[a.p[0]+(b.p[0]-a.p[0])*f,a.p[1]+(b.p[1]-a.p[1])*f]}const dx=z[0]-o.p[0][0],dy=z[1]-o.p[0][1];o.p.forEach(q=>{q[0]+=dx;q[1]+=dy})})}
+function halt(){if(vid)vid.pause();cancelAnimationFrame(raf);raf=0;$("pp").textContent="▶"}
+function seek(t){T=t;sync(t);if(vid&&!raf&&Math.abs(vid.currentTime-t)>.01)vid.currentTime=t;$("tm").value=t/total()*1000;$("tl").textContent=t.toFixed(1)+"s";render()}
+function play(done){if(!vid&&!objs.some(o=>o.mv||o.kf)){st("اول برای یک بازیکن مسیر بکش");return false}halt();sel=null;cur=null;tool="sel";ui();let t=T>=total()?0:T,l=performance.now();$("pp").textContent="⏸";if(vid){vid.currentTime=t;vid.playbackRate=+$("sp2").value;vid.play()}
+  const f=n=>{t=vid?vid.currentTime:t+Math.max(0,n-l)/1000*+$("sp2").value;l=n;if(t>=total()||(vid&&vid.ended)){if($("lp").classList.contains("on")&&!done){t=0;if(vid){vid.currentTime=0;vid.play()}}else{seek(total());halt();done&&done();return}}seek(Math.max(.001,t));raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f);return true}
+for(let i=0;i<8;i++)$("sg").add(new Option(i+1,i));
+$("mvb").onclick=()=>{if(sel==null){st("اول یک بازیکن یا توپ را انتخاب کن");return}halt();T=0;mi=sel;tool="mv";ui();render();st("مسیر را روی تصویر بکش")};
+$("mvx").onclick=()=>{if(sel==null||!objs[sel].mv)return;snap();delete objs[sel].mv;render()};
+$("rec").onclick=()=>{if(!window.MediaRecorder||!view.captureStream){st("این مرورگر ضبط ویدیو ندارد");return}
+  const type=["video/webm","video/mp4"].find(t=>MediaRecorder.isTypeSupported(t));if(!type){st("فرمت ویدیو پشتیبانی نمی‌شود");return}
+  const r=new MediaRecorder(view.captureStream(30),{mimeType:type,videoBitsPerSecond:8e6}),d=[];r.ondataavailable=e=>d.push(e.data);
+  r.onstop=()=>{const blob=new Blob(d,{type}),name="tactic."+(type.includes("mp4")?"mp4":"webm");st("ویدیو آماده است");const b=$("sv");b.hidden=false;b.onclick=async()=>{try{await dlx.save({filename:name,data:blob});b.hidden=true}catch(e){st("ذخیره انجام نشد")}}};
+  halt();seek(.001);if(vid)vid.currentTime=0;r.start();if(!play(()=>setTimeout(()=>r.stop(),400)))r.stop();else st("در حال ضبط...")};
+const COL={a:"#ef4444",b:"#3b82f6",ref:"#facc15"},n01=v=>Math.max(0,Math.min(1,+v||0));
+$("det").onclick=async()=>{if(!img){st("اول عکس را باز کن");return}if(!$("key").value.trim()){st("اول کلید API خودت را وارد کن");return}
+  $("det").disabled=true;st("در حال تشخیص... ممکن است کمی طول بکشد");
+  try{const k=Math.min(1,1400/base.width),t=document.createElement("canvas");t.width=base.width*k;t.height=base.height*k;t.getContext("2d").drawImage(base,0,0,t.width,t.height);const blob=await new Promise(r=>t.toBlob(r,"image/jpeg",.9));
+    const res=await smp.json('Find every person on the football pitch in this image. Reply with JSON only: {"players":[{"x":0..1,"y":0..1,"team":"a"|"b"|"ref","conf":0..1,"px":0..1,"py":0..1}]}. x,y = position of the feet as a fraction of image width,height. team = by shirt colour. px,py = estimated position on a full pitch seen from above (px goal to goal, py far touchline 0 to near touchline 1).',{images:[blob],modelTier:"complex"});
+    const L=(res.players||[]).slice(0,30);if(!L.length){st("بازیکنی پیدا نشد");return}
+    snap();found=L;L.forEach(q=>objs.push({t:"tg",p:[[n01(q.x)*cv.width,n01(q.y)*cv.height]],s:cv.width*.022,c:COL[q.team]||"#ffffff",w:4,ai:1,l:Math.round(n01(q.conf)*100)+"%"}));$("map").hidden=false;render();st(L.length+" نفر پیدا شد؛ بررسی و تأیید کن")}
+  catch(e){st("تشخیص انجام نشد"+(e&&e.code=="rate_limited"?"؛ کمی بعد دوباره بزن":""))}finally{$("det").disabled=false}};
+$("ok").onclick=()=>{snap();let n=1;objs.forEach(o=>{if(o.ai){delete o.ai;delete o.l}});sel=null;ui();render()};
+$("no").onclick=()=>{snap();objs=objs.filter(o=>!o.ai);sel=null;ui();render()};
+$("map").onclick=()=>{const L=found;if(!L)return;$("pitch").dataset.ok="1";$("pitch").click();const wait=setInterval(()=>{if(cv.width!=1600||cv.height!=1040||objs.length)return;clearInterval(wait);L.forEach((q,i)=>objs.push({t:"tn",p:[[50+n01(q.px)*1500,50+n01(q.py)*940]],s:40,c:COL[q.team]||"#ffffff",w:4,n:i+1}));render()},100)};
+dlx=DL;
+// cinema layout
+const M=document.querySelector("main"),box=id=>$(id).closest("main>*"),el=(tag,id,cls)=>{const e=document.createElement(tag);e.id=id;if(cls)e.className=cls;return e};
+const top_=el("div","top"),tabs=el("div","tabs"),pan=el("div","pan"),wr=el("div","wr"),pl=el("div","play","row");
+const G=[["✏️ ابزار",[box("nm"),box("cl")]],["🖼 عکس",[box("f"),box("eb")]],["📚 لایه‌ها",[$("lyr")]],["🤖 هوشمند",[$("aic")]],["🎞 انیمیشن",[$("anc")]],["🏟 زمین",[box("pitch"),box("zo")]],["📤 خروجی",[box("ar")]]];
+const open_=i=>{G.forEach(([,c],j)=>c.forEach(e=>e.hidden=i!=j));[...tabs.children].forEach((b,j)=>b.classList.toggle("on",i==j))};
+const hi=box("un"),sb=$("sb"),stg=$("stg");const fs=el("button","fs");fs.textContent="⛶";hi.appendChild(fs);
+const sv=el("button","sv");sv.textContent="⬇ ذخیره‌ی ویدیو";sv.hidden=true;
+top_.append(hi,$("stt"),sv,sb);
+G.forEach(([n,c],i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>open_(i);tabs.appendChild(b);pan.append(...c)});
+pl.innerHTML='<button id="rw">⏮</button><button id="fb">‹</button><button id="fw">›</button><button id="pp">▶</button><input type="range" id="tm" min="0" max="1000" value="0"><small id="tl">0.0s</small><select id="sp2"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="lp">🔁</button>';
+wr.appendChild(stg);M.replaceChildren(top_,tabs,pan,wr,pl);open_(0);
+fs.onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>st("تمام‌صفحه اینجا در دسترس نیست"))};
+$("pp").onclick=()=>raf?halt():play();
+$("rw").onclick=()=>{halt();seek(0)};
+$("lp").onclick=()=>$("lp").classList.toggle("on");
+$("tm").oninput=e=>{halt();sel=null;ui();seek(e.target.value/1000*total())};
+const stepF=d=>{halt();sel=null;ui();seek(Math.max(0,Math.min(total(),T+d/30)))};$("fb").onclick=()=>stepF(-1);$("fw").onclick=()=>stepF(1);
+$("kf").onclick=()=>{const o=objs[sel];if(!o||o.t=="link"){st("اول یک بازیکن یا شکل را انتخاب کن");return}snap();const t=+T.toFixed(2);o.kf=(o.kf||[]).filter(q=>Math.abs(q.t-t)>.03).concat({t,p:o.p[0].slice()}).sort((a,b)=>a.t-b.t);st("کی‌فریم در "+t+" ثانیه ثبت شد")};
+$("kfx").onclick=()=>{if(objs[sel]?.kf){snap();delete objs[sel].kf;st("حذف شد")}};
+try{$("key").value=localStorage.getItem("tactic-key")||""}catch(e){}
+$("key").onchange=()=>{try{localStorage.setItem("tactic-key",$("key").value.trim())}catch(e){}};
+smp={json:async(prompt,{images})=>{const data=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(",")[1]);f.readAsDataURL(images[0])});
+  const res=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":$("key").value.trim(),"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-6",max_tokens:8000,messages:[{role:"user",content:[{type:"image",source:{type:"base64",media_type:"image/jpeg",data}},{type:"text",text:prompt}]}]})});
+  if(!res.ok)throw{code:res.status==429?"rate_limited":"http",status:res.status};const j=await res.json(),x=j.content.filter(c=>c.type=="text").map(c=>c.text).join("");return JSON.parse(x.slice(x.indexOf("{"),x.lastIndexOf("}")+1))}};
+let lastDoc="",lastIv=0,ready=false;
+function auto(){if(!ready)return;try{if(iv!=lastIv&&!vid){localStorage.setItem("tactic-img",base.toDataURL("image/jpeg",.85));lastIv=iv}const d=JSON.stringify({objs,rot,ar:$("ar").value});if(d!=lastDoc&&!vid){localStorage.setItem("tactic-doc",d);lastDoc=d}}catch(e){st("حافظه پر است؛ پروژه را JSON ذخیره کن")}}
+try{const d=JSON.parse(localStorage.getItem("tactic-doc")),im=localStorage.getItem("tactic-img"),load=()=>{objs=d.objs;rot=d.rot||0;$("ar").value=d.ar||"o";ready=true};if(d&&im)setImg(im,load);else{if(d)load();ready=true;ui()}}catch(e){ready=true}
+setInterval(auto,2000);addEventListener("pagehide",auto);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+new ResizeObserver(()=>{render();applyV()}).observe(wr);
+render();
+</script>
+</body>
+</html>
